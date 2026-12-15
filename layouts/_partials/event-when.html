@@ -1,0 +1,15 @@
+{{- /* Date and time of an event page, e.g. "za 7 november 2026, 13:00–15:00" */ -}}
+{{- $start := time.AsTime .Params.start -}}
+{{- $out := $start | time.Format ":date_full" -}}
+{{- if not .Params.allDay -}}
+  {{- $out = printf "%s, %s" $out ($start.Format "15:04") -}}
+  {{- with .Params.end -}}
+    {{- $end := time.AsTime . -}}
+    {{- if eq ($end.Format "2006-01-02") ($start.Format "2006-01-02") -}}
+      {{- $out = printf "%s–%s" $out ($end.Format "15:04") -}}
+    {{- else -}}
+      {{- $out = printf "%s – %s, %s" $out ($end | time.Format ":date_full") ($end.Format "15:04") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<time datetime="{{ $start.Format "2006-01-02T15:04:05Z07:00" }}">{{ $out }}</time>

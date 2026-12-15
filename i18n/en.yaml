@@ -1,0 +1,162 @@
+type_demonstratie: Protest
+type_rellen: Riots
+type_blokkade: Blockade
+type_bezetting: Occupation or sit-in
+type_staking: Strike
+type_bezoek: Prominent visit
+type_herdenking: Commemoration or vigil
+type_overig: Other
+types_plural_demonstratie: Protests
+types_plural_rellen: Riots and unrest
+types_plural_blokkade: Blockades
+types_plural_bezetting: Occupations and sit-ins
+types_plural_staking: Strikes
+types_plural_bezoek: Prominent visits
+types_plural_herdenking: Commemorations and vigils
+types_plural_overig: Other events
+
+home_title: Protests, riots and actions in the Netherlands on a map
+home_intro: Every half hour, Brandhaardjes collects announced protests and actions from open sources, and news about riots, blockades and prominent visits. Every event gets a source grade and a disruption level. Filter by type, level, province and period.
+filters: Filters
+filter_type: Type
+filter_province: Province
+filter_period: Period
+filter_search: Search
+filter_search_placeholder: Title, place or reference (BH-…)
+filter_all_provinces: All provinces
+filter_reset: Show everything
+period_upcoming: From today
+period_today: Today
+period_week: Past 7 days and next 7 days
+period_past30: Past 30 days
+period_all: Everything
+count_one: 1 event
+count_other: "%d events"
+count_nomap: "(%d without a location on the map)"
+no_results: No events match these filters.
+loading: Loading map…
+map_label: Map of the Netherlands with events
+show_on_map: Show on map
+timeline: Timeline
+upcoming: Upcoming events
+recent: Recent events
+all_events: All events
+more: More
+when: When
+where: Where
+type: Type
+province: Province
+visitor: Visitor
+all_day: all day
+sources: Sources
+sources_note: Brandhaardjes summarises reports in its own words. Read the source for the full story.
+announced: Announced
+ongoing: Happening now
+past: Past
+today: Today
+tomorrow: Tomorrow
+feed: RSS feed
+feeds: Feeds
+feed_of: "RSS feed: {{ . }}"
+back_to_map: Back to the map
+updated: Updated
+footer_about: Brandhaardjes is an independent OSINT project. Data is collected automatically from open sources and may contain mistakes; always check the source. A demonstration is not a threat.
+made_by: A project by
+footer_map: Map
+kudos_label: Find this page useful?
+kudos_button: Give a like
+language_switch: Nederlands
+read_more: Read more
+posted: Posted
+per_province: By province
+area_title: "Protests and riots in {{ . }}"
+area_description: "Protests, riots, blockades and other actions in {{ . }}, on a map and day by day. Updated every half hour."
+per_city: By city
+cities_in: "Cities in {{ . }}"
+more_in: "More in {{ . }}"
+capital: capital
+
+type_optocht: March
+types_plural_optocht: Marches
+
+# Assessment (see /en/method/)
+assessment: Assessment
+public_id: Reference
+code: Admiralty code
+reliability: Source reliability
+credibility: Credibility
+reliability_A: completely reliable
+reliability_B: usually reliable
+reliability_C: fairly reliable
+reliability_D: not usually reliable
+reliability_E: unreliable
+reliability_F: cannot be judged
+credibility_1: confirmed
+credibility_2: probably true
+credibility_3: possibly true
+credibility_4: doubtful
+credibility_5: improbable
+credibility_6: cannot be judged
+code_title: "Source {{ .reliability }}, information {{ .credibility }}"
+independent_sources: Independent sources
+disruption: Disruption level
+disruption_laag: low
+disruption_midden: medium
+disruption_hoog: high
+basis_verwacht: expected
+basis_gemeld: reported
+signals: Signals
+signal_geweld: violence
+signal_vernieling: vandalism
+signal_arrestaties: arrests
+signal_me_inzet: riot police deployed
+signal_noodverordening: emergency order
+signal_wegblokkade: road blockade
+signal_verkeershinder: traffic disruption
+signal_ontruiming: eviction or clearance
+signal_grote_opkomst: large turnout
+signal_tegendemonstratie: counter-protest
+precision: Location
+precision_exact: exact spot (from the source)
+precision_adres: address or street
+precision_plaats: town level (centre of the town)
+precision_gemeente: municipality level (centre of the municipality)
+precision_approx: location at town level
+status: Status
+cancelled: Cancelled
+disputed: Sources contradict each other
+campaign: Campaign
+ai_summary: Summary written automatically by a language model from the sources.
+how_scored: How do we grade this?
+source_published: published
+source_fetched: retrieved
+source_archive: archive
+evidence_official: official
+evidence_news: news
+evidence_agenda: agenda
+evidence_search: search result
+related: Related
+related_campagne: Same campaign
+related_tegendemonstratie: Counter-protest
+related_escalatie: Escalation
+related_plek: Earlier at this spot
+series: Series
+series_count: "Part of a series of {{ . }} events at this spot"
+series_title: "Series {{ . }}"
+series_description: "Every time this action took place or was announced at the same spot."
+related_note: Related means the events look alike, not that the same people organise them.
+filter_disruption: Disruption level
+filter_disruption_all: All levels
+filter_disruption_midden: Medium and high
+filter_disruption_hoog: High only
+filter_credibility: Credibility
+filter_credibility_all: All
+filter_credibility_3: At least possibly true (1–3)
+filter_credibility_2: At least probably true (1–2)
+filter_cancelled: Show cancelled
+copy_id: Copy reference
+copy_link: Copy permanent link
+copied: Copied
+permanent_link: Permanent link to this event
+notice_text: "Brandhaardjes was a concept and proof of concept. That is done: the site is no longer updated."
+notice_more: Read more

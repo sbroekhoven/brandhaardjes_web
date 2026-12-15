@@ -1,0 +1,35 @@
+{{ define "head" }}{{ partial "map-head.html" . }}{{ end }}
+
+{{ define "main" }}
+<hgroup class="intro">
+  <h1>{{ T "home_title" }}</h1>
+  <p>{{ T "home_intro" }}</p>
+</hgroup>
+
+{{ partial "explorer.html" (dict "events" (where site.RegularPages "Section" "events") "period" "week") }}
+
+{{- with site.GetPage "/provincies" }}
+<section class="provinces" aria-labelledby="provinces-heading">
+  <h2 id="provinces-heading">{{ T "per_province" }}</h2>
+  <ul class="terms">
+    {{- range .Pages.ByParam "provincie" }}
+    <li><a href="{{ .RelPermalink }}">{{ .Params.provincie | default .Title }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- with site.GetPage "/plaatsen" }}
+{{- with where .Pages "Params.plaats" "!=" nil }}
+<section class="cities" aria-labelledby="cities-heading">
+  <h2 id="cities-heading">{{ T "per_city" }}</h2>
+  <ul class="terms">
+    {{- range .ByParam "plaats" }}
+    <li><a href="{{ .RelPermalink }}">{{ .Params.plaats }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+{{ end }}
+
+{{ define "scripts" }}{{ partial "map-scripts.html" . }}{{ end }}

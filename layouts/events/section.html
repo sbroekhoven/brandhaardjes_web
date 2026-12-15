@@ -1,0 +1,10 @@
+{{ define "main" }}
+<hgroup>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+</hgroup>
+{{- with .OutputFormats.Get "rss" }}<p><a href="{{ .RelPermalink }}" class="feed-link">{{ T "feed" }}</a></p>{{ end }}
+{{- $paginator := .Paginate .Pages.ByDate.Reverse }}
+{{ partial "event-list.html" (dict "pages" $paginator.Pages "order" "desc") }}
+{{ partial "pager.html" $paginator }}
+{{ end }}

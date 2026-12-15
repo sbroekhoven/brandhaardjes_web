@@ -1,0 +1,27 @@
+{{- /* Series and related events. Context: the event page */ -}}
+{{- $p := .Params }}
+{{- $method := "" }}{{ with site.GetPage "/methode" }}{{ $method = .RelPermalink }}{{ end }}
+{{- if or $p.series $p.related }}
+<section class="related-events" aria-labelledby="related-heading">
+  <h2 id="related-heading">{{ T "related" }}</h2>
+  {{- with $p.series }}
+  {{- $id := .id }}
+  <p>{{ T "series_count" .count }}:
+    {{ with site.GetPage (printf "/reeksen/%s" (urlize $id)) }}<a href="{{ .RelPermalink }}"><code>{{ $id }}</code></a>{{ else }}<code>{{ $id }}</code>{{ end }}</p>
+  {{- end }}
+  {{- range $kind := slice "escalatie" "tegendemonstratie" "campagne" "plek" }}
+    {{- $items := where ($p.related | default slice) "kind" $kind }}
+    {{- with $items }}
+  <h3>{{ T (printf "related_%s" $kind) }}</h3>
+  <ul>
+      {{- range . }}
+        {{- with site.GetPage (printf "/events/%s" .slug) }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time> · <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.place }} <small>{{ . }}</small>{{ end }}</li>
+        {{- end }}
+      {{- end }}
+  </ul>
+    {{- end }}
+  {{- end }}
+  <p><small>{{ T "related_note" }} <a href="{{ $method }}#correlation">{{ T "how_scored" }}</a></small></p>
+</section>
+{{- end }}

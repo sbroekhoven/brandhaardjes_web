@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<ul class="terms">
+  {{- $isType := eq .Data.Plural "soorten" }}
+  {{- range .Data.Terms.ByCount }}
+  <li>
+    <a href="{{ .Page.RelPermalink }}">
+      {{- if $isType }}{{ T (printf "types_plural_%s" .Page.Data.Term) }}
+      {{- else if eq $.Data.Plural "reeksen" }}{{ (index .Pages.ByDate 0).Title }} <code>{{ upper .Page.Data.Term }}</code>
+      {{- else }}{{ .Page.Params.plaats | default (.Page.Params.provincie | default .Page.Title) }}{{ end -}}
+    </a>
+    <small>({{ .Count }})</small>
+  </li>
+  {{- end }}
+</ul>
+{{ end }}

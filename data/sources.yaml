@@ -1,0 +1,68 @@
+# The sources and their ratings, shown on the methode page. Keep in step with the ratings in the
+# collector's configuration (deploy/brandhaardjes.example.yaml: sources and domains).
+# reliability: A–F, evidence: official, news, agenda, search
+- name: Gemeenteblad (officielebekendmakingen.nl)
+  url: https://www.officielebekendmakingen.nl
+  reliability: A
+  evidence: official
+  note:
+    nl: Noodverordeningen, noodbevelen en veiligheidsrisicogebieden die gemeenten publiceren.
+    en: Emergency orders and security risk areas published by municipalities.
+- name: Politie, OM, Rijksoverheid
+  url: https://www.politie.nl
+  reliability: A
+  evidence: official
+  note:
+    nl: Alleen wanneer een artikel via een zoekopdracht of Google Alert binnenkomt.
+    en: Only when an article comes in through a search or Google Alert.
+- name: NOS, NU.nl, RTL Nieuws, ANP
+  reliability: B
+  evidence: news
+  note:
+    nl: Landelijke nieuwsredacties met een correctiebeleid.
+    en: National newsrooms with a corrections policy.
+- name: AD, de Volkskrant, Trouw, NRC, Het Parool, De Telegraaf
+  reliability: B
+  evidence: news
+  note:
+    nl: Landelijke kranten.
+    en: National newspapers.
+- name: Regionale omroepen
+  reliability: B
+  evidence: news
+  note:
+    nl: AT5, NH Nieuws, Omroep West, Rijnmond, RTV Utrecht, Omroep Gelderland, Omroep Brabant, L1, Omroep Zeeland, RTV Oost, RTV Noord, RTV Drenthe, Omrop Fryslân, Omroep Flevoland.
+    en: AT5, NH Nieuws, Omroep West, Rijnmond, RTV Utrecht, Omroep Gelderland, Omroep Brabant, L1, Omroep Zeeland, RTV Oost, RTV Noord, RTV Drenthe, Omrop Fryslân, Omroep Flevoland.
+- name: DutchNews.nl, NL Times
+  reliability: C
+  evidence: news
+  note:
+    nl: Engelstalige bewerkingen van Nederlands nieuws, vaak op basis van andere media.
+    en: English-language rewrites of Dutch news, often based on other media.
+- name: watkanikdoen.nl
+  url: https://watkanikdoen.nl/acties
+  reliability: C
+  evidence: agenda
+  note:
+    nl: Actie-agenda; organisatoren zetten er zelf hun acties op.
+    en: Action agenda; organisers post their own actions.
+- name: The Rights Forum, agenda
+  url: https://rightsforum.org/agenda/
+  reliability: C
+  evidence: agenda
+  note:
+    nl: Agenda van een belangenorganisatie, vooral over Israël en Palestina.
+    en: Agenda of an advocacy organisation, mostly about Israel and Palestine.
+- name: Activisme Agenda
+  url: https://activismeagenda.nl/events/
+  reliability: D
+  evidence: agenda
+  note:
+    nl: Veel acties, grotendeels automatisch overgenomen uit agenda's van organisatoren; de beheerder is niet bekend. Sterk gericht op Palestina-acties. D tot de gegevens betrouwbaar blijken.
+    en: Many actions, mostly copied automatically from organisers' calendars; the operator is unknown. Strong focus on Palestine actions. D until the data proves reliable.
+- name: Andere sites (via Google Alerts of Brave Search)
+  reliability: F
+  evidence: search
+  note:
+    nl: Een site die niet in deze lijst staat, kan niet worden beoordeeld.
+    en: A site not on this list cannot be judged.

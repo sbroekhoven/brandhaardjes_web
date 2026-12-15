@@ -1,0 +1,143 @@
+{{- /* Map, filters and timeline. Context: dict
+     "events"    event pages for the list without JavaScript
+     "provincie" province name to fix the filter to, or ""
+     "plaats"    place name to fix the filter to, or ""
+     "period"    period selected at the start (upcoming, today, week, past30, all)
+     "center"    optional map centre [lat, lon], with "zoom"; without it a province or place page
+                 zooms to its events
+     "series"    series ID to show only that series, or "" */ -}}
+{{- $events := .events }}
+{{- $provincie := .provincie | default "" }}
+{{- $plaats := .plaats | default "" }}
+{{- $series := .series | default "" }}
+{{- $period := .period | default "week" }}
+{{- $today := time.AsTime (now.Format "2006-01-02") }}
+<div class="explorer">
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="{{ T "map_label" }}" data-loading="{{ T "loading" }}"></div>
+  </div>
+
+  <details class="filters" open>
+    <summary>{{ T "filters" }}</summary>
+    <form id="filters" aria-label="{{ T "filters" }}" onsubmit="return false">
+      <fieldset class="types">
+        <legend>{{ T "filter_type" }}</legend>
+        {{- range hugo.Data.types }}
+        <label class="type-check" style="--badge: {{ .color }}">
+          <input type="checkbox" name="type" value="{{ .key }}" checked>
+          <span aria-hidden="true">{{ .icon }}</span> {{ T (printf "type_%s" .key) }}
+        </label>
+        {{- end }}
+      </fieldset>
+      <div class="grid">
+        <label>{{ T "filter_period" }}
+          <select name="period">
+            {{- range slice "upcoming" "today" "week" "past30" "all" }}
+            <option value="{{ . }}"{{ if eq . $period }} selected{{ end }}>{{ T (printf "period_%s" .) }}</option>
+            {{- end }}
+          </select>
+        </label>
+        <label>{{ T "filter_disruption" }}
+          <select name="level">
+            <option value="">{{ T "filter_disruption_all" }}</option>
+            <option value="midden">{{ T "filter_disruption_midden" }}</option>
+            <option value="hoog">{{ T "filter_disruption_hoog" }}</option>
+          </select>
+        </label>
+        <label>{{ T "filter_credibility" }}
+          <select name="cred">
+            <option value="">{{ T "filter_credibility_all" }}</option>
+            <option value="3">{{ T "filter_credibility_3" }}</option>
+            <option value="2">{{ T "filter_credibility_2" }}</option>
+          </select>
+        </label>
+        {{- if not (or $provincie $plaats $series) }}
+        <label>{{ T "filter_province" }}
+          <select name="provincie">
+            <option value="">{{ T "filter_all_provinces" }}</option>
+            {{- range site.Taxonomies.provincies.Alphabetical }}
+            {{- $name := .Page.Params.provincie | default .Page.Title }}
+            <option value="{{ $name }}">{{ $name }}</option>
+            {{- end }}
+          </select>
+        </label>
+        {{- end }}
+        <label>{{ T "filter_search" }}
+          <input type="search" name="q" placeholder="{{ T "filter_search_placeholder" }}" autocomplete="off">
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="cancelled" checked> {{ T "filter_cancelled" }}</label>
+      <p class="filter-status"><output id="count" aria-live="polite"></output> <button type="reset" class="secondary outline btn-small">{{ T "filter_reset" }}</button></p>
+    </form>
+  </details>
+</div>
+
+<section id="timeline" aria-labelledby="timeline-heading">
+  <h2 id="timeline-heading">{{ T "timeline" }}</h2>
+  <div id="timeline-list">
+    {{- /* Without JavaScript (and for search engines). On the home page the coming two weeks and the
+         past week; on a province page everything to come and the 100 most recent. */}}
+    {{- $upcoming := where $events "Date" "ge" $today }}
+    {{- $recent := where $events "Date" "lt" $today }}
+    {{- if or $provincie $plaats $series }}
+      {{- $recent = first 100 $recent.ByDate.Reverse }}
+    {{- else }}
+      {{- $upcoming = where $upcoming "Date" "lt" ($today.AddDate 0 0 14) }}
+      {{- $recent = where $recent "Date" "ge" ($today.AddDate 0 0 -7) }}
+    {{- end }}
+    {{- with $upcoming }}
+    <h3>{{ T "upcoming" }}</h3>
+    {{ partial "event-list.html" (dict "pages" . "order" "asc") }}
+    {{- end }}
+    {{- with $recent }}
+    <h3>{{ T "recent" }}</h3>
+    {{ partial "event-list.html" (dict "pages" . "order" "desc") }}
+    {{- end }}
+    {{- if not (or $upcoming $recent) }}<p>{{ T "no_results" }}</p>{{ end }}
+    {{- with site.GetPage "/events" }}<p><a href="{{ .RelPermalink }}">{{ T "all_events" }} →</a></p>{{ end }}
+  </div>
+</section>
+
+{{- $method := "" }}{{ with site.GetPage "/methode" }}{{ $method = .RelPermalink }}{{ end }}
+{{- $labels := dict }}
+{{- $colors := dict }}
+{{- range hugo.Data.types }}
+  {{- $labels = merge $labels (dict .key (T (printf "type_%s" .key))) }}
+  {{- $colors = merge $colors (dict .key (dict "color" .color "icon" .icon)) }}
+{{- end }}
+<script type="application/json" id="bh-config">
+{{- dict
+  "lang" site.Language.Lang
+  "locale" site.Language.Locale
+  "data" ("data/events.json" | absURL)
+  "eventsBase" ("events/" | relLangURL)
+  "tiles" site.Params.tiles
+  "attribution" site.Params.tilesAttribution
+  "provincie" $provincie
+  "plaats" $plaats
+  "series" $series
+  "method" $method
+  "defaultPeriod" $period
+  "center" .center
+  "zoom" .zoom
+  "types" $colors
+  "labels" $labels
+  "text" (dict
+    "countOne" (T "count_one")
+    "countOther" (T "count_other")
+    "noMap" (T "count_nomap")
+    "noResults" (T "no_results")
+    "allDay" (T "all_day")
+    "showOnMap" (T "show_on_map")
+    "today" (T "today")
+    "tomorrow" (T "tomorrow")
+    "cancelled" (T "cancelled")
+    "approx" (T "precision_approx")
+    "disruption" (T "disruption")
+    "code" (T "code")
+    "levels" (dict "laag" (T "disruption_laag") "midden" (T "disruption_midden") "hoog" (T "disruption_hoog"))
+    "basis" (dict "verwacht" (T "basis_verwacht") "gemeld" (T "basis_gemeld"))
+    "reliability" (dict "A" (T "reliability_A") "B" (T "reliability_B") "C" (T "reliability_C") "D" (T "reliability_D") "E" (T "reliability_E") "F" (T "reliability_F"))
+    "credibility" (dict "1" (T "credibility_1") "2" (T "credibility_2") "3" (T "credibility_3") "4" (T "credibility_4") "5" (T "credibility_5") "6" (T "credibility_6")))
+  | jsonify | safeJS }}
+</script>

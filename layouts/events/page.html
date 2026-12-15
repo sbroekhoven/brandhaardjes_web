@@ -1,0 +1,103 @@
+{{ define "head" }}
+{{- if .Params.lat }}
+<link rel="stylesheet" href="{{ "vendor/leaflet/leaflet.css" | absURL }}">
+{{- end }}
+{{- $start := time.AsTime .Params.start }}
+{{- $location := dict "@type" "Place" "name" (.Params.location | default .Params.place) }}
+{{- $address := dict "@type" "PostalAddress" "addressCountry" "NL" }}
+{{- with .Params.place }}{{ $address = merge $address (dict "addressLocality" .) }}{{ end }}
+{{- with .Params.provincie }}{{ $address = merge $address (dict "addressRegion" .) }}{{ end }}
+{{- $location = merge $location (dict "address" $address) }}
+{{- if .Params.lat }}{{ $location = merge $location (dict "geo" (dict "@type" "GeoCoordinates" "latitude" .Params.lat "longitude" .Params.lon)) }}{{ end }}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "Event"
+  "name" .Title
+  "description" (.Description | default .Title)
+  "startDate" ($start.Format "2006-01-02T15:04:05Z07:00")
+  "eventStatus" (cond (eq .Params.cancelled true) "https://schema.org/EventCancelled" "https://schema.org/EventScheduled")
+  "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+  "location" $location
+  "url" .Permalink
+  "inLanguage" site.Language.Locale
+  "identifier" (.Params.publicId | default "") }}
+{{- if .Params.allDay }}{{ $ld = merge $ld (dict "startDate" ($start.Format "2006-01-02")) }}{{ end }}
+{{- with .Params.end }}{{ $ld = merge $ld (dict "endDate" ((time.AsTime .).Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "main" }}
+{{- $start := time.AsTime .Params.start }}
+{{- $end := $start.Add (time.ParseDuration "3h") }}
+{{- with .Params.end }}{{ $end = time.AsTime . }}{{ end }}
+{{- $status := "announced" }}
+{{- if lt $end now }}{{ $status = "past" }}{{ else if lt $start now }}{{ $status = "ongoing" }}{{ end }}
+{{- if .Params.cancelled }}{{ $status = "cancelled" }}{{ end }}
+<article class="event{{ if .Params.cancelled }} is-cancelled{{ end }}">
+  <header>
+    <p class="event-meta">{{ partial "type-badge.html" . }} {{ partial "assess-badges.html" . }} <span class="status status-{{ $status }}">{{ T $status }}</span></p>
+    <h1>{{ .Title }}</h1>
+    {{ partial "public-id.html" (dict "id" .Params.publicId "short" true) }}
+  </header>
+
+  <dl class="facts">
+    <dt>{{ T "when" }}</dt>
+    <dd>{{ partial "event-when.html" . }}</dd>
+    {{- if or .Params.place .Params.location }}
+    <dt>{{ T "where" }}</dt>
+    <dd>
+      {{- with .Params.location }}{{ . }}{{ end }}
+      {{- with .Params.place }}{{ $place := . }}{{ if $.Params.location }}<br>{{ end }}{{ with site.GetPage (printf "/plaatsen/%s" (urlize .)) }}<a href="{{ .RelPermalink }}">{{ $place }}</a>{{ else }}{{ . }}{{ end }}{{ end }}
+      {{- with .Params.provincie }}{{ $provincie := . }}, {{ with site.GetPage (printf "/provincies/%s" (urlize .)) }}<a href="{{ .RelPermalink }}">{{ $provincie }}</a>{{ else }}{{ . }}{{ end }}{{ end }}
+    </dd>
+    {{- end }}
+    {{- with .Params.visitor }}
+    <dt>{{ T "visitor" }}</dt>
+    <dd>{{ . }}</dd>
+    {{- end }}
+  </dl>
+
+  {{ .Content }}
+
+  {{ partial "assessment.html" . }}
+
+  {{- if .Params.lat }}
+  <div id="event-map" class="event-map" data-lat="{{ .Params.lat }}" data-lon="{{ .Params.lon }}"
+       data-tiles="{{ site.Params.tiles }}" data-attribution="{{ site.Params.tilesAttribution }}" role="img" aria-label="{{ T "map_label" }}"></div>
+  {{- end }}
+
+  {{- with .Params.sources }}
+  <section class="sources">
+    <h2>{{ T "sources" }}</h2>
+    <ul>
+      {{- range . }}
+      <li>
+        {{- with .reliability }}<span class="grade" title="{{ T "reliability" }}: {{ T (printf "reliability_%s" .) }}">{{ . }}</span> {{ end }}
+        <a href="{{ .url }}" rel="nofollow noopener" target="_blank">{{ .title | default .url }}</a>
+        <small>({{ .name }}{{ with .evidence }} · {{ T (printf "evidence_%s" .) }}{{ end }}
+          {{- if ne .evidence "agenda" }}{{ with .published }} · {{ T "source_published" }} {{ time.AsTime . | time.Format ":date_medium" }}{{ end }}{{ end }}
+          {{- with .fetched }} · {{ T "source_fetched" }} {{ time.AsTime . | time.Format ":date_medium" }} {{ (time.AsTime .).Format "15:04" }}{{ end }}
+          {{- with .archive }} · <a href="{{ . }}" rel="nofollow noopener" target="_blank">{{ T "source_archive" }}</a>{{ end }})</small>
+      </li>
+      {{- end }}
+    </ul>
+    <p><small>{{ T "sources_note" }}</small></p>
+  </section>
+  {{- end }}
+
+  {{ partial "related.html" . }}
+
+  <footer>
+    <a href="{{ site.Home.RelPermalink }}">← {{ T "back_to_map" }}</a>
+  </footer>
+</article>
+{{ end }}
+
+{{ define "scripts" }}
+{{- if .Params.lat }}
+<script src="{{ "vendor/leaflet/leaflet.js" | absURL }}" defer></script>
+{{- with resources.Get "js/event-map.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}
+{{ end }}

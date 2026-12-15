@@ -1,0 +1,5 @@
+{{ define "head" }}{{ partial "map-head.html" . }}{{ end }}
+
+{{ define "main" }}{{ partial "area.html" (dict "page" . "field" "plaats") }}{{ end }}
+
+{{ define "scripts" }}{{ partial "map-scripts.html" . }}{{ end }}

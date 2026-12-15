@@ -1,0 +1,5 @@
+{{- /* Admiralty code and disruption level as small badges. Context: an event page */ -}}
+{{- with .Params.code -}}
+<span class="code-badge cred-{{ $.Params.credibility }}" title="{{ T "code" }}: {{ T (printf "reliability_%s" $.Params.reliability) }}, {{ T (printf "credibility_%d" (int $.Params.credibility)) }}">{{ . }}</span>
+{{- with $.Params.disruption }}{{ if ne . "laag" }} <span class="level level-{{ . }}" title="{{ T "disruption" }}">{{ T (printf "disruption_%s" .) }}</span>{{ end }}{{ end }}
+{{- end -}}

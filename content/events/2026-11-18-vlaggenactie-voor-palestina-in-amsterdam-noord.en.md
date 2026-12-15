@@ -1,0 +1,58 @@
+---
+title: Flag action for Palestine in Amsterdam-Noord
+description: A planned flag action for Palestine on the Gerben Wagenaarbrug in Amsterdam-Noord, from 15:30 to 18:30.
+date: "2026-11-18T15:30:00+01:00"
+publishDate: "2026-11-02T20:31:16+01:00"
+lastmod: "2026-11-02T20:31:17+01:00"
+translationKey: 2026-11-18-vlaggenactie-voor-palestina-in-amsterdam-noord
+aliases:
+  - /id/BH-2026-000247/
+soorten:
+  - demonstratie
+provincies:
+  - Noord-Holland
+plaatsen:
+  - Amsterdam
+reeksen:
+  - BH-S-2026-0126
+params:
+  eventType: demonstratie
+  start: "2026-11-18T15:30:00+01:00"
+  end: "2026-11-18T18:30:00+01:00"
+  place: Amsterdam
+  location: Gerben Wagenaarbrug, Kraaienplein 1
+  gemeente: Amsterdam
+  provincie: Noord-Holland
+  lat: 52.38625
+  lon: 4.91465
+  sources:
+    - name: activismeagenda
+      url: https://activismeagenda.nl/event/vlaggen-voor-palestina-amsterdam-noord-2026-11-18/
+      title: Vlaggen voor Palestina | Amsterdam Noord
+      published: "2026-11-18T15:30:00+01:00"
+      fetched: "2026-11-02T20:30:02+01:00"
+      archive: https://web.archive.org/web/20261102203257/https://activismeagenda.nl/event/vlaggen-voor-palestina-amsterdam-noord-2026-11-18/
+      reliability: D
+      evidence: agenda
+    - name: activismeagenda
+      url: https://activismeagenda.nl/event/vlaggen-voor-palestina-amsterdam-2026-11-18/
+      title: Vlaggen voor Palestina | Amsterdam
+      published: "2026-11-18T16:00:00+01:00"
+      fetched: "2026-11-02T20:30:02+01:00"
+      archive: https://web.archive.org/web/20261102203107/https://activismeagenda.nl/event/vlaggen-voor-palestina-amsterdam-2026-11-18/
+      reliability: D
+      evidence: agenda
+  publicId: BH-2026-000247
+  reliability: D
+  credibility: 4
+  code: D4
+  independentSources: 1
+  disruption: laag
+  disruptionBasis: verwacht
+  precision: adres
+  series:
+    id: BH-S-2026-0126
+    count: 4
+    page: true
+---
+A planned flag action for Palestine on the Gerben Wagenaarbrug in Amsterdam-Noord, from 15:30 to 18:30.

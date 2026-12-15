@@ -1,0 +1,40 @@
+{{- /* A province or place page: title, map, filters and list. Context: dict
+     "page"  the term page
+     "field" "provincie" or "plaats": the front matter parameter with the name, and the filter */ -}}
+{{- $p := .page }}
+{{- $field := .field }}
+{{- $name := index $p.Params $field | default $p.Title }}
+{{- $title := $p.Title }}
+{{- if not (index $p.Params $field) }}{{ $title = T "area_title" $name }}{{ end }}
+<hgroup class="intro">
+  <h1>{{ $title }}</h1>
+  <p>{{ $p.Description | default (T "area_description" $name) }}</p>
+</hgroup>
+{{ $p.Content }}
+
+{{ partial "explorer.html" (dict
+  "events" $p.Pages
+  "provincie" (cond (eq $field "provincie") $name "")
+  "plaats" (cond (eq $field "plaats") $name "")
+  "period" "all"
+  "center" $p.Params.center
+  "zoom" $p.Params.zoom) }}
+
+{{- with site.GetPage "/plaatsen" }}
+  {{- if eq $field "provincie" }}
+    {{- with (where .Pages "Params.provincie" $name).ByTitle }}
+<section class="related">
+  <h2>{{ T "cities_in" $name }}</h2>
+  <ul class="terms">
+    {{- range . }}<li><a href="{{ .RelPermalink }}">{{ .Params.plaats }}</a>{{ if .Params.hoofdstad }} <small>({{ T "capital" }})</small>{{ end }}</li>{{ end }}
+  </ul>
+</section>
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+<p>
+  {{ with $p.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" class="feed-link">{{ T "feed_of" $name }}</a> · {{ end }}
+  {{- if eq $field "plaats" }}{{ with $p.Params.provincie }}{{ with site.GetPage (printf "/provincies/%s" (urlize .)) }}<a href="{{ .RelPermalink }}">{{ T "more_in" (.Params.provincie | default .Title) }}</a> · {{ end }}{{ end }}{{ end }}
+  <a href="{{ site.Home.RelPermalink }}">← {{ T "back_to_map" }}</a>
+</p>

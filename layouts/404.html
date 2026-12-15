@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article>
+  <h1>404</h1>
+  <p>{{ if eq site.Language.Lang "en" }}This page does not exist (anymore). Events that were removed or merged with another report disappear from the site.{{ else }}Deze pagina bestaat niet (meer). Gebeurtenissen die verwijderd zijn of samengevoegd met een ander bericht, verdwijnen van de site.{{ end }}</p>
+  <p><a href="{{ site.Home.RelPermalink }}">← {{ T "back_to_map" }}</a></p>
+</article>
+{{ end }}

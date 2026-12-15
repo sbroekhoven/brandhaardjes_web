@@ -1,0 +1,7 @@
+{{- $key := .Params.eventType | default "overig" -}}
+{{- $type := index (where hugo.Data.types "key" $key) 0 -}}
+{{- with site.GetPage (printf "/soorten/%s" $key) -}}
+<a href="{{ .RelPermalink }}" class="badge" style="--badge: {{ $type.color }}"><span aria-hidden="true">{{ $type.icon }}</span> {{ T (printf "type_%s" $key) }}</a>
+{{- else -}}
+<span class="badge" style="--badge: {{ $type.color }}"><span aria-hidden="true">{{ $type.icon }}</span> {{ T (printf "type_%s" $key) }}</span>
+{{- end -}}

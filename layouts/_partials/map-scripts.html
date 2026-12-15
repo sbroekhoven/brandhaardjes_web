@@ -1,0 +1,5 @@
+<script src="{{ "vendor/leaflet/leaflet.js" | absURL }}" defer></script>
+<script src="{{ "vendor/markercluster/leaflet.markercluster.js" | absURL }}" defer></script>
+{{- with resources.Get "js/map.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

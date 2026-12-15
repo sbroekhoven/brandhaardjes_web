@@ -1,0 +1,78 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* Province and place pages without their own content file get a generated title */}}
+{{- $pageTitle := .Title }}
+{{- $areaDescription := "" }}
+{{- if and (eq .Kind "term") (in (slice "provincies" "plaatsen") .Data.Plural) (not .Params.provincie) (not .Params.plaats) }}
+  {{- $pageTitle = T "area_title" .Title }}
+  {{- $areaDescription = T "area_description" .Title }}
+{{- end }}
+{{- $title := "" }}
+{{- if .IsHome }}
+  {{- $title = printf "%s – %s" site.Title (T "home_title") }}
+{{- else }}
+  {{- $title = printf "%s · %s" $pageTitle site.Title }}
+{{- end }}
+{{- $description := site.Params.description }}
+{{- with .Description }}{{ $description = . }}{{ else }}{{ with $areaDescription }}{{ $description = . }}{{ end }}{{ if and (not .IsHome) .IsPage }}{{ $description = .Summary | plainify }}{{ end }}{{ end }}
+{{- $description = $description | plainify | truncate 160 }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range where .AllTranslations "Language.Lang" hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ if $.IsHome }}{{ site.Title }}{{ else }}{{ $pageTitle }} · {{ site.Title }}{{ end }}">
+{{- end }}
+{{- if not .IsHome }}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ T "home_title" }}{{ else }}{{ $pageTitle }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{- /* A page can set its own share image with "image" in its front matter */}}
+{{- $image := .Params.image | default "images/og-share.jpg" }}
+<meta property="og:image" content="{{ $image | absURL }}">
+{{- if not .Params.image }}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.Title }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $image | absURL }}">
+<meta name="theme-color" content="#FF6A00">
+<link rel="icon" href="{{ "favicon.ico" | absURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | absURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
+<link rel="stylesheet" href="{{ "vendor/pico/pico.min.css" | absURL }}">
+{{- with resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- /* Visitor statistics, not for local hugo server visits */}}
+{{- if hugo.IsProduction }}{{ with site.Params.tinylytics }}
+<script defer src="https://tinylytics.app/js/script.js" data-site="{{ . }}"></script>
+{{- end }}{{ end }}
+{{- if .IsHome }}
+<script type="application/ld+json">
+{{- dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" site.Title
+  "url" site.Home.Permalink
+  "inLanguage" site.Language.Locale
+  "description" site.Params.description
+  "image" ("images/og-share.jpg" | absURL)
+  "publisher" (dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink "logo" ("icons/icon-512.png" | absURL))
+  | jsonify | safeJS }}
+</script>
+{{- end }}

@@ -1,0 +1,162 @@
+type_demonstratie: Demonstratie
+type_rellen: Rellen
+type_blokkade: Blokkade
+type_bezetting: Bezetting of sit-in
+type_staking: Staking
+type_bezoek: Prominent bezoek
+type_herdenking: Herdenking of wake
+type_overig: Overig
+types_plural_demonstratie: Demonstraties
+types_plural_rellen: Rellen en ongeregeldheden
+types_plural_blokkade: Blokkades
+types_plural_bezetting: Bezettingen en sit-ins
+types_plural_staking: Stakingen
+types_plural_bezoek: Prominente bezoeken
+types_plural_herdenking: Herdenkingen en wakes
+types_plural_overig: Overige gebeurtenissen
+
+home_title: Demonstraties, rellen en acties in Nederland op de kaart
+home_intro: Brandhaardjes verzamelt elk half uur uit open bronnen aangekondigde demonstraties en acties, en berichten over rellen, blokkades en prominente bezoeken. Elke gebeurtenis krijgt een bronbeoordeling en een verstoringsniveau. Filter op soort, niveau, provincie en periode.
+filters: Filters
+filter_type: Soort
+filter_province: Provincie
+filter_period: Periode
+filter_search: Zoeken
+filter_search_placeholder: Titel, plaats of kenmerk (BH-…)
+filter_all_provinces: Alle provincies
+filter_reset: Alles tonen
+period_upcoming: Vanaf vandaag
+period_today: Vandaag
+period_week: Afgelopen 7 dagen en komende 7 dagen
+period_past30: Afgelopen 30 dagen
+period_all: Alles
+count_one: 1 gebeurtenis
+count_other: "%d gebeurtenissen"
+count_nomap: "(%d zonder locatie op de kaart)"
+no_results: Geen gebeurtenissen gevonden met deze filters.
+loading: Kaart laden…
+map_label: Kaart van Nederland met gebeurtenissen
+show_on_map: Toon op kaart
+timeline: Tijdlijn
+upcoming: Komende gebeurtenissen
+recent: Recente gebeurtenissen
+all_events: Alle gebeurtenissen
+more: Meer
+when: Wanneer
+where: Waar
+type: Soort
+province: Provincie
+visitor: Bezoeker
+all_day: hele dag
+sources: Bronnen
+sources_note: Brandhaardjes vat berichten samen in eigen woorden. Lees de bron voor het volledige verhaal.
+announced: Aangekondigd
+ongoing: Nu bezig
+past: Afgelopen
+today: Vandaag
+tomorrow: Morgen
+feed: RSS-feed
+feeds: Feeds
+feed_of: "RSS-feed: {{ . }}"
+back_to_map: Terug naar de kaart
+updated: Bijgewerkt
+footer_about: Brandhaardjes is een onafhankelijk OSINT-project. Gegevens worden automatisch verzameld uit open bronnen en kunnen fouten bevatten; controleer altijd de bron. Een demonstratie is geen dreiging.
+made_by: Een project van
+footer_map: Kaart
+kudos_label: Vind je deze pagina nuttig?
+kudos_button: Geef een like
+language_switch: English
+read_more: Lees verder
+posted: Geplaatst
+per_province: Per provincie
+area_title: "Demonstraties en rellen in {{ . }}"
+area_description: "Demonstraties, rellen, blokkades en andere acties in {{ . }}, op de kaart en per dag. Elk half uur bijgewerkt."
+per_city: Per stad
+cities_in: "Steden in {{ . }}"
+more_in: "Meer in {{ . }}"
+capital: hoofdstad
+
+type_optocht: Optocht of mars
+types_plural_optocht: Optochten en marsen
+
+# Assessment (see /methode/)
+assessment: Beoordeling
+public_id: Kenmerk
+code: Admiraliteitscode
+reliability: Betrouwbaarheid bron
+credibility: Geloofwaardigheid
+reliability_A: volledig betrouwbaar
+reliability_B: meestal betrouwbaar
+reliability_C: redelijk betrouwbaar
+reliability_D: meestal niet betrouwbaar
+reliability_E: onbetrouwbaar
+reliability_F: niet te beoordelen
+credibility_1: bevestigd
+credibility_2: waarschijnlijk waar
+credibility_3: mogelijk waar
+credibility_4: twijfelachtig
+credibility_5: onwaarschijnlijk
+credibility_6: niet te beoordelen
+code_title: "Bron {{ .reliability }}, informatie {{ .credibility }}"
+independent_sources: Onafhankelijke bronnen
+disruption: Verstoringsniveau
+disruption_laag: laag
+disruption_midden: midden
+disruption_hoog: hoog
+basis_verwacht: verwacht
+basis_gemeld: gemeld
+signals: Signalen
+signal_geweld: geweld
+signal_vernieling: vernielingen
+signal_arrestaties: aanhoudingen
+signal_me_inzet: ME-inzet
+signal_noodverordening: noodverordening of noodbevel
+signal_wegblokkade: wegblokkade
+signal_verkeershinder: verkeershinder
+signal_ontruiming: ontruiming
+signal_grote_opkomst: grote opkomst
+signal_tegendemonstratie: tegendemonstratie
+precision: Locatie
+precision_exact: exacte plek (van de bron)
+precision_adres: adres of straat
+precision_plaats: plaatsniveau (midden van de plaats)
+precision_gemeente: gemeenteniveau (midden van de gemeente)
+precision_approx: locatie op plaatsniveau
+status: Status
+cancelled: Afgelast
+disputed: Bronnen spreken elkaar tegen
+campaign: Campagne
+ai_summary: Samenvatting automatisch geschreven door een taalmodel op basis van de bronnen.
+how_scored: Hoe beoordelen we dit?
+source_published: gepubliceerd
+source_fetched: opgehaald
+source_archive: archief
+evidence_official: officieel
+evidence_news: nieuws
+evidence_agenda: agenda
+evidence_search: zoekresultaat
+related: Gerelateerd
+related_campagne: Zelfde campagne
+related_tegendemonstratie: Tegendemonstratie
+related_escalatie: Escalatie
+related_plek: Eerder op deze plek
+series: Reeks
+series_count: "Onderdeel van een reeks van {{ . }} gebeurtenissen op deze plek"
+series_title: "Reeks {{ . }}"
+series_description: "Alle keren dat deze actie op dezelfde plek plaatsvond of is aangekondigd."
+related_note: Gerelateerd betekent dat de gebeurtenissen op elkaar lijken, niet dat dezelfde mensen ze organiseren.
+filter_disruption: Verstoringsniveau
+filter_disruption_all: Alle niveaus
+filter_disruption_midden: Midden en hoog
+filter_disruption_hoog: Alleen hoog
+filter_credibility: Geloofwaardigheid
+filter_credibility_all: Alles
+filter_credibility_3: Minstens mogelijk waar (1–3)
+filter_credibility_2: Minstens waarschijnlijk waar (1–2)
+filter_cancelled: Toon afgelaste
+copy_id: Kopieer kenmerk
+copy_link: Kopieer vaste link
+copied: Gekopieerd
+permanent_link: Vaste link naar deze gebeurtenis
+notice_text: "Brandhaardjes was een concept en proof of concept. Dat is afgerond: de site wordt niet meer bijgewerkt."
+notice_more: Lees meer

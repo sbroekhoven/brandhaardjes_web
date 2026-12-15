@@ -1,0 +1,50 @@
+---
+title: Wekelijkse actie op hoofdweg campus Tilburg
+description: Wekelijkse actie op de hoofdweg van de campus, onder de brug in Tilburg, die volgens de agenda elke donderdag plaatsvindt. De titel in de bron is onvolledig, dus het precieze type actie en de datum zijn onzeker.
+date: "2026-11-11T12:35:00+01:00"
+publishDate: "2026-11-02T18:29:57+01:00"
+lastmod: "2026-11-02T18:29:57+01:00"
+translationKey: 2026-11-11-wekelijkse-actie-op-hoofdweg-campus-tilburg
+aliases:
+  - /id/BH-2026-000145/
+soorten:
+  - demonstratie
+provincies:
+  - Noord-Brabant
+plaatsen:
+  - Tilburg
+reeksen:
+  - BH-S-2026-0145
+params:
+  eventType: demonstratie
+  start: "2026-11-11T12:35:00+01:00"
+  end: "2026-11-11T13:00:00+01:00"
+  place: Tilburg
+  location: Hoofdweg van de campus, onder de brug
+  gemeente: Tilburg
+  provincie: Noord-Brabant
+  lat: 51.57275
+  lon: 5.0453
+  sources:
+    - name: activismeagenda
+      url: https://activismeagenda.nl/event/in-op-de-hoofdweg-van-de-campus-onder-de-brug-elke-do-tilburg-2026-11-11/
+      title: in- op de hoofdweg van de campus onder de brug (elke do) | Tilburg
+      published: "2026-11-11T12:35:00+01:00"
+      fetched: "2026-11-02T18:28:10+01:00"
+      archive: https://web.archive.org/web/20261103043523/https://activismeagenda.nl/event/in-op-de-hoofdweg-van-de-campus-onder-de-brug-elke-do-tilburg-2026-11-11/
+      reliability: D
+      evidence: agenda
+  publicId: BH-2026-000145
+  reliability: D
+  credibility: 4
+  code: D4
+  independentSources: 1
+  disruption: laag
+  disruptionBasis: verwacht
+  precision: plaats
+  series:
+    id: BH-S-2026-0145
+    count: 4
+    page: true
+---
+Wekelijkse actie op de hoofdweg van de campus, onder de brug in Tilburg, die volgens de agenda elke donderdag plaatsvindt. De titel in de bron is onvolledig, dus het precieze type actie en de datum zijn onzeker.

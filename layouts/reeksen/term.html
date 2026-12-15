@@ -1,0 +1,21 @@
+{{ define "head" }}{{ partial "map-head.html" . }}{{ end }}
+
+{{ define "main" }}
+{{- $id := upper .Data.Term }}
+{{- $first := index .Pages.ByDate 0 }}
+<hgroup class="intro">
+  <h1>{{ $first.Title }}</h1>
+  <p>{{ T "series_description" }}{{ with $first.Params.place }} {{ T "where" }}: {{ . }}{{ with $first.Params.location }}, {{ . }}{{ end }}.{{ end }}</p>
+</hgroup>
+{{ partial "public-id.html" (dict "id" $id) }}
+
+{{ partial "explorer.html" (dict "events" .Pages "series" $id "period" "all") }}
+
+<p>
+  {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" class="feed-link">{{ T "feed_of" $id }}</a> · {{ end }}
+  {{- with site.GetPage "/methode" }}<a href="{{ .RelPermalink }}#correlation">{{ T "how_scored" }}</a> · {{ end }}
+  <a href="{{ site.Home.RelPermalink }}">← {{ T "back_to_map" }}</a>
+</p>
+{{ end }}
+
+{{ define "scripts" }}{{ partial "map-scripts.html" . }}{{ end }}

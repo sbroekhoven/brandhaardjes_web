@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $name := .Title }}
+{{- if eq .Data.Plural "soorten" }}{{ $name = T (printf "types_plural_%s" .Data.Term) }}{{ end }}
+{{- $today := time.AsTime (now.Format "2006-01-02") }}
+{{- $upcoming := where .Pages "Date" "ge" $today }}
+{{- $past := where .Pages "Date" "lt" $today }}
+<hgroup>
+  <h1>{{ $name }}</h1>
+  <p>{{ len .Pages }} · {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" class="feed-link">{{ T "feed_of" $name }}</a>{{ end }}</p>
+</hgroup>
+{{- with $upcoming }}
+<h2>{{ T "upcoming" }}</h2>
+{{ partial "event-list.html" (dict "pages" . "order" "asc") }}
+{{- end }}
+{{- with $past }}
+<h2>{{ T "recent" }}</h2>
+{{ partial "event-list.html" (dict "pages" (first 100 .ByDate.Reverse) "order" "desc") }}
+{{- end }}
+<p><a href="{{ site.Home.RelPermalink }}">← {{ T "back_to_map" }}</a></p>
+{{ end }}

@@ -1,0 +1,21 @@
+<footer class="container site-footer">
+  <hr>
+  {{- /* Tinylytics fills the button with the symbol and the count for this page */}}
+  {{- if site.Params.tinylytics }}
+  <p class="kudos"><small>{{ T "kudos_label" }}</small> <button class="tinylytics_kudos secondary outline btn-small" aria-label="{{ T "kudos_button" }}"></button></p>
+  {{- end }}
+  <p><small>{{ T "footer_about" }}</small></p>
+  <p><small>
+    {{ T "feeds" }}:
+    {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">{{ T "all_events" }}</a>{{ end }}
+    {{- range $t := hugo.Data.types }}
+      {{- with site.GetPage (printf "/soorten/%s" $t.key) }}{{ with .OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">{{ T (printf "types_plural_%s" $t.key) }}</a>{{ end }}{{ end }}
+    {{- end }}
+  </small></p>
+  <p><small>
+    {{ with site.GetPage "/over" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ end }}
+    {{ with site.GetPage "/gebruik" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ end }}
+    {{ T "made_by" }} <a href="https://suspiciousbytes.com">suspiciousbytes.com</a> ·
+    <span>{{ T "updated" }}: <time datetime="{{ now.Format "2006-01-02T15:04:05Z07:00" }}">{{ now | time.Format ":date_medium" }} {{ now.Format "15:04" }}</time></span>
+  </small></p>
+</footer>

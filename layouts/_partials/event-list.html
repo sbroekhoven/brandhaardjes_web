@@ -1,0 +1,19 @@
+{{- /* Event pages grouped by day. Context: dict "pages" and "order" (asc or desc) */ -}}
+{{- $order := .order | default "desc" -}}
+{{- range .pages.GroupByDate "2006-01-02" $order }}
+  <section class="day">
+    <h3 class="day-heading"><time datetime="{{ .Key }}">{{ time.AsTime .Key | time.Format ":date_full" }}</time></h3>
+    <ul class="events">
+      {{- range .Pages.ByDate }}
+      <li class="event-item{{ if .Params.cancelled }} is-cancelled{{ end }}">
+        <span class="event-time">{{ if .Params.allDay }}{{ T "all_day" }}{{ else }}{{ .Date.Format "15:04" }}{{ end }}</span>
+        {{ partial "type-badge.html" . }}
+        <a href="{{ .RelPermalink }}" class="event-title">{{ .Title }}</a>
+        {{- with .Params.place }} <small class="event-place">{{ . }}</small>{{ end }}
+        {{ partial "assess-badges.html" . }}
+        {{- with .Params.publicId }} <small class="event-id">{{ . }}</small>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+{{- end }}

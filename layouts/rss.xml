@@ -1,0 +1,44 @@
+{{- /* Feed for home (all events), sections and terms. Events are ordered by when they were first reported. */ -}}
+{{- $pages := .RegularPages }}
+{{- if .IsHome }}{{ $pages = where site.RegularPages "Section" "events" }}{{ end }}
+{{- $pages = first site.Config.Services.RSS.Limit $pages.ByPublishDate.Reverse }}
+{{- $title := site.Title }}
+{{- if not .IsHome }}
+  {{- $name := .Title }}
+  {{- if eq .Data.Plural "soorten" }}{{ $name = T (printf "types_plural_%s" .Data.Term) }}{{ end }}
+  {{- $title = printf "%s · %s" $name site.Title }}
+{{- end }}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:georss="http://www.georss.org/georss">
+  <channel>
+    <title>{{ $title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>{{ site.Language.Locale }}</language>
+    <generator>Hugo</generator>
+    {{- with $pages }}{{ with index . 0 }}
+    <lastBuildDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}{{ end }}
+    {{- with .OutputFormats.Get "rss" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="{{ .MediaType }}" />
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      {{- if eq .Section "events" }}
+      <category>{{ T (printf "type_%s" (.Params.eventType | default "overig")) }}</category>
+      {{- with .Params.provincie }}<category>{{ . }}</category>{{ end }}
+      {{- if .Params.lat }}<georss:point>{{ .Params.lat }} {{ .Params.lon }}</georss:point>{{ end }}
+      {{- $when := partial "event-when.html" . | plainify | htmlUnescape }}
+      {{- $where := delimit (slice (.Params.location | default "") (.Params.place | default "")) ", " | strings.TrimPrefix ", " | strings.TrimSuffix ", " }}
+      <description>{{ printf "%s — %s. %s" $when $where (.Description | default "") | strings.TrimSpace }}{{ with .Params.publicId }} [{{ . }}]{{ end }}</description>
+      {{- else }}
+      <description>{{ .Summary | plainify | truncate 400 }}</description>
+      {{- end }}
+    </item>
+    {{- end }}
+  </channel>
+</rss>

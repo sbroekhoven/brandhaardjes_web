@@ -1,0 +1,16 @@
+{{- /* The table of sources and their ratings, from data/sources.yaml */ -}}
+{{- $lang := site.Language.Lang }}
+<div class="overflow-auto">
+<table>
+  <thead><tr><th>{{ T "sources" }}</th><th>{{ T "reliability" }}</th><th></th></tr></thead>
+  <tbody>
+  {{- range hugo.Data.sources }}
+    <tr>
+      <td>{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}<br><small>{{ T (printf "evidence_%s" .evidence) }}</small></td>
+      <td><span class="grade">{{ .reliability }}</span> {{ T (printf "reliability_%s" .reliability) }}</td>
+      <td><small>{{ index .note $lang | default .note.nl }}</small></td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
+</div>

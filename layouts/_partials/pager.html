@@ -1,0 +1,9 @@
+{{- if gt .TotalPages 1 }}
+<nav class="pager" aria-label="pagination">
+  <ul>
+    {{- with .Prev }}<li><a href="{{ .URL }}" rel="prev">←</a></li>{{ end }}
+    <li>{{ .PageNumber }} / {{ .TotalPages }}</li>
+    {{- with .Next }}<li><a href="{{ .URL }}" rel="next">→</a></li>{{ end }}
+  </ul>
+</nav>
+{{- end }}

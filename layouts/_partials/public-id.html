@@ -1,0 +1,17 @@
+{{- /* The reference to cite, with copy buttons. Context: dict "id" and, for an event, "short" (true to add the
+     permanent link /id/<id>/) */ -}}
+{{- $id := .id }}
+{{- with $id }}
+<p class="public-id">
+  <span class="public-id-label">{{ T "public_id" }}</span>
+  {{- if $.short }}
+  {{- $link := printf "id/%s/" $id | absLangURL }}
+  <a href="{{ $link }}" title="{{ T "permanent_link" }}"><code>{{ $id }}</code></a>
+  <button type="button" class="copy secondary outline btn-small" data-copy="{{ $id }}" data-done="{{ T "copied" }}">{{ T "copy_id" }}</button>
+  <button type="button" class="copy secondary outline btn-small" data-copy="{{ $link }}" data-done="{{ T "copied" }}">{{ T "copy_link" }}</button>
+  {{- else }}
+  <code>{{ $id }}</code>
+  <button type="button" class="copy secondary outline btn-small" data-copy="{{ $id }}" data-done="{{ T "copied" }}">{{ T "copy_id" }}</button>
+  {{- end }}
+</p>
+{{- end }}

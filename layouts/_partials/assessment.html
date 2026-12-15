@@ -1,0 +1,35 @@
+{{- /* The assessment of an event: Admiralty code, disruption level, location precision. Context: the event page */ -}}
+{{- $p := .Params }}
+{{- $method := "" }}{{ with site.GetPage "/methode" }}{{ $method = .RelPermalink }}{{ end }}
+{{- with $p.code }}
+<section class="assessment" aria-labelledby="assessment-heading">
+  <h2 id="assessment-heading">{{ T "assessment" }}</h2>
+  <dl class="facts">
+    <dt>{{ T "public_id" }}</dt>
+    <dd><a href="{{ printf "id/%s/" $p.publicId | relLangURL }}"><code>{{ $p.publicId }}</code></a></dd>
+    <dt>{{ T "code" }}</dt>
+    <dd>
+      <a href="{{ $method }}#reliability" class="code-badge cred-{{ $p.credibility }}" title="{{ T "code_title" (dict "reliability" $p.reliability "credibility" $p.credibility) }}">{{ . }}</a>
+      {{ T "reliability" | lower }}: {{ T (printf "reliability_%s" $p.reliability) }} · {{ T "credibility" | lower }}: {{ T (printf "credibility_%d" (int $p.credibility)) }}
+      {{- if $p.disputed }} · <strong>{{ T "disputed" }}</strong>{{ end }}
+    </dd>
+    <dt>{{ T "independent_sources" }}</dt>
+    <dd>{{ $p.independentSources }}</dd>
+    <dt>{{ T "disruption" }}</dt>
+    <dd>
+      <a href="{{ $method }}#disruption" class="level level-{{ $p.disruption }}">{{ T (printf "disruption_%s" $p.disruption) }}</a>
+      ({{ T (printf "basis_%s" $p.disruptionBasis) }})
+      {{- with $p.signals }}: {{ range $i, $s := . }}{{ if $i }}, {{ end }}{{ T (printf "signal_%s" $s) }}{{ end }}{{ end }}
+    </dd>
+    {{- with $p.precision }}
+    <dt>{{ T "precision" }}</dt>
+    <dd><a href="{{ $method }}#location">{{ T (printf "precision_%s" .) }}</a></dd>
+    {{- end }}
+    {{- with $p.campaign }}
+    <dt>{{ T "campaign" }}</dt>
+    <dd>{{ . }}</dd>
+    {{- end }}
+  </dl>
+  <p><small>{{ T "ai_summary" }} <a href="{{ $method }}">{{ T "how_scored" }}</a></small></p>
+</section>
+{{- end }}

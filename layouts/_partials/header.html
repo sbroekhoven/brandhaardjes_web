@@ -1,0 +1,20 @@
+<header class="container site-header">
+  <nav>
+    <ul>
+      <li><a href="{{ site.Home.RelPermalink }}" class="brand"><img src="{{ "images/flame.svg" | absURL }}" alt="" width="22" height="24"> <strong>{{ site.Title }}</strong></a></li>
+    </ul>
+    <ul>
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (and $current.IsHome (eq .URL site.Home.RelPermalink)) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+      {{- range .Translations }}
+      <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" class="secondary">{{ .Language.Lang | upper }}</a></li>
+      {{- else }}
+      {{- range hugo.Sites }}{{ if ne .Language.Lang site.Language.Lang }}
+      <li><a href="{{ .Home.RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" class="secondary">{{ .Language.Lang | upper }}</a></li>
+      {{- end }}{{ end }}
+      {{- end }}
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,107 @@
+baseURL = "https://brandhaardjes.nl/"
+title = "Brandhaardjes"
+defaultContentLanguage = "nl"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+# Announced protests lie in the future; they must be published anyway
+buildFuture = true
+timeZone = "Europe/Amsterdam"
+# Fryslân -> /provincies/fryslan/
+removePathAccents = true
+disableKinds = []
+
+[pagination]
+  pagerSize = 40
+
+[taxonomies]
+  soort = "soorten"
+  provincie = "provincies"
+  plaats = "plaatsen"
+  reeks = "reeksen"
+
+[outputs]
+  home = ["html", "rss", "llms"]
+  section = ["html", "rss"]
+  taxonomy = ["html"]
+  term = ["html", "rss"]
+
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[services.rss]
+  limit = 100
+
+[sitemap]
+  changeFreq = "hourly"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[params]
+  # OpenStreetMap standard tiles: all of Europe, so the map also shows the neighbouring countries.
+  # Usage policy: https://operations.osmfoundation.org/policies/tiles/ (attribution required)
+  tiles = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+  tilesAttribution = "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+  # Tinylytics site ID for visitor statistics, loaded in production builds only
+  tinylytics = "cNmu45nU_2Jrh_qB_Afy"
+
+[languages.nl]
+  label = "Nederlands"
+  locale = "nl-NL"
+  weight = 1
+  [languages.nl.params]
+    description = "Open-source inzicht in demonstraties, rellen, blokkades, bezettingen en prominente bezoeken in Nederland: op de kaart en tijdlijn, met bronbeoordeling (Admiraliteitscode) en verstoringsniveau. Elk half uur bijgewerkt, ook als RSS en JSON."
+    tagline = "Wat er broeit in Nederland, uit open bronnen"
+
+[languages.en]
+  label = "English"
+  locale = "en-GB"
+  weight = 2
+  [languages.en.params]
+    description = "Open-source intelligence on protests, riots, blockades, occupations and prominent visits in the Netherlands: on a map and timeline, with source grading (Admiralty code) and disruption level. Updated every half hour, also as RSS and JSON."
+    tagline = "What is brewing in the Netherlands, from open sources"
+
+[[languages.nl.menus.main]]
+  name = "Kaart"
+  pageRef = "/"
+  weight = 1
+[[languages.nl.menus.main]]
+  name = "Gebeurtenissen"
+  pageRef = "/events"
+  weight = 2
+[[languages.nl.menus.main]]
+  name = "Updates"
+  pageRef = "/updates"
+  weight = 3
+[[languages.nl.menus.main]]
+  name = "Methode"
+  pageRef = "/methode"
+  weight = 4
+[[languages.nl.menus.main]]
+  name = "Over"
+  pageRef = "/over"
+  weight = 5
+
+[[languages.en.menus.main]]
+  name = "Map"
+  pageRef = "/"
+  weight = 1
+[[languages.en.menus.main]]
+  name = "Events"
+  pageRef = "/events"
+  weight = 2
+[[languages.en.menus.main]]
+  name = "Updates"
+  pageRef = "/updates"
+  weight = 3
+[[languages.en.menus.main]]
+  name = "Method"
+  pageRef = "/methode"
+  weight = 4
+[[languages.en.menus.main]]
+  name = "About"
+  pageRef = "/over"
+  weight = 5

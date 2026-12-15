@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{- if eq .Section "updates" }}<p><small>{{ T "posted" }}: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></small></p>{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}
